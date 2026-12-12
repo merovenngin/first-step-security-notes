@@ -21,6 +21,8 @@ Training machines and authorized labs only.
 1. Pick a handle you have never used anywhere else. No real name, business name, city or birth year in it.
 2. Settings > Emails: turn on **Keep my email addresses private** and **Block command line pushes that expose my email**.
 3. On the same page, copy your no-reply address (`ID+yourhandle@users.noreply.github.com`) and tell git to use it:
+   
+   Run the below git config commands in your computer terminal
 
    ```
    git config --global user.email "ID+yourhandle@users.noreply.github.com"
@@ -71,8 +73,12 @@ Training machines and authorized labs only.
 ### Mistakes I made
 
 - I set the git email first, then changed my username. The no-reply address contains the username, so it changed too. Fix: re-run step 3 with the new address. Any commit made before the change keeps the old email, so change the handle before the first push.
+- I published the first version with GitHub's web upload. Adding .patch to the end of the commit's URL showed a non-UTC offset in the date line, which is a leak. Web commits take the offset from the browser, so publish from the terminal instead. I made the repo private, deleted it, recreated it and pushed over SSH
 
 ### Before every commit
 
 - Check screenshots and terminal output for hostnames, usernames, IP addresses, VPN details and open browser tabs.
 - Never commit tokens, keys or passwords. Turn on secret scanning and push protection in the repo settings.
+
+### Final notes
+I am certain there are not only better ways to do this but also faster ones, these are just what I did. If I find better, faster ways to do this I will try my best to remember to update It here.
